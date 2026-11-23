@@ -1,0 +1,226 @@
+/* CSS variables: kleuren op 1 plek, zodat je ze makkelijk kan aanpassen */
+:root {
+    --zwart: black;
+    --wit: #ffffff;
+    --grijs: #dddddd;
+    --lichtgrijs: #eeeeee;
+    --donkergrijs: #444444;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: var(--wit);
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    border: 1px solid var(--zwart);
+    padding: 20px;
+}
+
+/* Position sticky: het menu blijft bovenaan staan als je naar beneden scrollt */
+nav {
+    position: sticky;
+    top: 0;
+    background-color: var(--wit);
+    border: 1px solid var(--zwart);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    /* CSS nesting: de regels voor "nav a" staan binnen nav */
+    a {
+        border: 1px solid var(--zwart);
+        padding: 12px 25px;
+        text-decoration: none;
+        color: var(--zwart);
+        font-size: 14px;
+    }
+
+    /* Pseudo-class hover: als je met de muis over een link gaat */
+    a:hover {
+        background-color: var(--grijs);
+    }
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--zwart);
+    text-align: center;
+    line-height: 40px;
+    font-weight: bold;
+}
+
+main {
+    border: 1px solid var(--zwart);
+    margin-top: 20px;
+}
+
+/* Display flex: tekst en foto naast elkaar */
+.boven {
+    display: flex;
+    gap: 20px;
+    padding: 10px;
+    border-bottom: 1px dashed var(--zwart);
+}
+
+.tekst {
+    width: 50%;
+    border: 1px dashed var(--zwart);
+    padding: 5px;
+}
+
+/* Child-of selector (>): alleen de h1 die direct in .tekst staat */
+.tekst > h1 {
+    margin-top: 0;
+}
+
+.foto {
+    width: 50%;
+}
+
+.foto img {
+    width: 100%;
+    border: 1px solid var(--zwart);
+}
+
+/* CSS grid: 3 blokken naast elkaar in 3 kolommen */
+.onder {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    padding: 10px;
+}
+
+.blok {
+    border: 1px dashed var(--zwart);
+    padding: 10px;
+    text-align: center;
+    color: var(--zwart);
+    text-decoration: none;
+
+    img {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        border: 1px solid var(--zwart);
+    }
+
+    p {
+        font-size: 13px;
+    }
+}
+
+.blok:hover {
+    background-color: var(--lichtgrijs);
+}
+
+footer {
+    border: 1px solid var(--zwart);
+    margin-top: 20px;
+    padding: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 13px;
+
+    a {
+        color: var(--zwart);
+        text-decoration: none;
+    }
+
+    /* Child-of selector: alleen de p die direct in de footer staat */
+    > p {
+        margin: 0;
+    }
+}
+
+.pagina {
+    padding: 20px;
+
+    h1 {
+        margin-top: 0;
+    }
+
+    img {
+        width: 100%;
+        border: 1px solid var(--zwart);
+    }
+}
+
+.knop {
+    display: flex;
+    width: fit-content;
+    background-color: var(--zwart);
+    color: var(--wit);
+    padding: 10px 20px;
+    text-decoration: none;
+    margin-top: 10px;
+    border: none;
+    font-size: 14px;
+}
+
+.knop:hover {
+    background-color: var(--donkergrijs);
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid var(--zwart);
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--grijs);
+}
+
+/* Display flex met flex-direction column: alles in het formulier onder elkaar */
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+
+    input, textarea {
+        padding: 8px;
+        margin-bottom: 10px;
+        border: 1px solid var(--zwart);
+        font-family: Arial, sans-serif;
+    }
+}
+
+/* Telefoon: als het scherm smaller is dan 600px */
+@media (max-width: 600px) {
+    .container {
+        margin: 0;
+        padding: 10px;
+    }
+
+    nav a {
+        padding: 8px 12px;
+    }
+
+    /* Tekst en foto onder elkaar in plaats van naast elkaar */
+    .boven {
+        flex-direction: column;
+    }
+
+    .tekst, .foto {
+        width: auto;
+    }
+
+    /* Grid met 1 kolom: de blokken onder elkaar */
+    .onder {
+        grid-template-columns: 1fr;
+    }
+}
