@@ -42,8 +42,8 @@ if (begroeting) {
 // 4. Countdown naar de inleverdatum (alleen op de homepage)
 var countdown = document.getElementById("countdown");
 if (countdown) {
-  // Pas deze datum aan naar jouw echte inleverdatum
-  var inleverdatum = new Date("2027-01-29T23:59:59");
+  // Inleverdatum: 13 december 2026 om 23:59
+  var inleverdatum = new Date("2026-12-13T23:59:00");
 
   function updateCountdown() {
     var verschil = inleverdatum - new Date();
