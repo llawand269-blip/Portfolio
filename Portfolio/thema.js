@@ -1,4 +1,3 @@
-// Kleuren voor light en dark mode. De namen zijn de CSS variables uit style.css
 var licht = {
   "--zwart": "black",
   "--wit": "#ffffff",
@@ -15,7 +14,6 @@ var donker = {
   "--donkergrijs": "#bbbbbb"
 };
 
-// Zet alle CSS variables op de kleuren van het gekozen thema
 function zetThema(naam) {
   var kleuren = naam === "dark" ? donker : licht;
   for (var variabele in kleuren) {
@@ -24,7 +22,6 @@ function zetThema(naam) {
   localStorage.setItem("thema", naam);
 }
 
-// De knop "Toggle Mode"
 function myFunction() {
   if (localStorage.getItem("thema") === "dark") {
     zetThema("light");
@@ -34,7 +31,6 @@ function myFunction() {
   console.log("Thema gewisseld naar: " + localStorage.getItem("thema"));
 }
 
-// Pas de bewaarde keuze meteen toe bij het laden
 if (localStorage.getItem("thema") === "dark") {
   zetThema("dark");
 }

@@ -1,4 +1,3 @@
-// 1. Console-logs: hover over een plaatje
 var plaatjes = document.querySelectorAll("img");
 for (var i = 0; i < plaatjes.length; i++) {
   plaatjes[i].addEventListener("mouseover", function () {
@@ -6,7 +5,6 @@ for (var i = 0; i < plaatjes.length; i++) {
   });
 }
 
-// Log klikken op links in het menu
 var links = document.querySelectorAll("nav a");
 for (var j = 0; j < links.length; j++) {
   links[j].addEventListener("click", function () {
@@ -14,7 +12,6 @@ for (var j = 0; j < links.length; j++) {
   });
 }
 
-// 2. Hamburger menu: klap het menu open of dicht
 var hamburger = document.getElementById("hamburger");
 var nav = document.querySelector("nav");
 hamburger.addEventListener("click", function () {
@@ -22,7 +19,6 @@ hamburger.addEventListener("click", function () {
   console.log("Hamburger menu geklikt");
 });
 
-// 3. Welkomstbericht (alleen op de homepage)
 var begroeting = document.getElementById("begroeting");
 if (begroeting) {
   var uur = new Date().getHours();
@@ -39,11 +35,9 @@ if (begroeting) {
   begroeting.textContent = tekst + ", welkom op mijn portfolio!";
 }
 
-// 4. Countdown naar de inleverdatum (alleen op de homepage)
 var countdown = document.getElementById("countdown");
 if (countdown) {
-  // Inleverdatum: 13 december 2026 om 23:59
-  var inleverdatum = new Date("2026-12-13T23:59:00");
+  var inleverdatum = new Date("2026-12-15T23:59:00");
 
   function updateCountdown() {
     var verschil = inleverdatum - new Date();
